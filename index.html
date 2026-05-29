@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Control de Caja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div>
+                <h1>Control de Caja</h1>
+                <button id="btn-config" class="btn-icon" style="position: absolute; right: 0;" title="Configurar URL">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div id="loader" class="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Cargando...</p>
+            </div>
+
+            <!-- VISTA REGISTRAR -->
+            <div id="view-registrar" class="view-section">
+                <form id="movimiento-form">
+                    <div class="form-group">
+                        <label>Tipo de Movimiento</label>
+                        <div class="selector-botones">
+                            <button type="button" id="btn-select-ingreso" class="btn-tipo ingreso active" data-tipo="Ingreso">
+                                📈 Ingreso
+                            </button>
+                            <button type="button" id="btn-select-salida" class="btn-tipo salida" data-tipo="Salida">
+                                📉 Salida
+                            </button>
+                        </div>
+                        <input type="hidden" id="tipo-movimiento" value="Ingreso">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concepto">Concepto / Descripción</label>
+                        <input type="text" id="concepto" placeholder="Ej. Venta buzón, Pago pasajes..." required autocomplete="off">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monto">Monto (S/)</label>
+                        <input type="number" id="monto" step="0.1" placeholder="Ej. 45.50" required autocomplete="off" inputmode="decimal">
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="btn-primary">
+                        Registrar Movimiento
+                    </button>
+                </form>
+                
+                <div id="success-message" class="success-message" style="display: none;">
+                    <div class="icon-check">✓</div>
+                    <h2>¡Registrado!</h2>
+                    <button type="button" id="btn-new-record" class="btn-secondary">Registrar Otro</button>
+                </div>
+            </div>
+
+            <!-- VISTA HISTORIAL -->
+            <div id="view-historial" class="view-section" style="display: none;">
+                <div class="products-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h2 style="margin: 0; font-size: 20px;">Últimos Movimientos</h2>
+                    <button id="btn-refresh" class="btn-secondary" style="width: auto; padding: 6px 12px; font-size: 13px; margin-top: 0; display: flex; align-items: center; gap: 4px;">
+                        Actualizar
+                    </button>
+                </div>
+                <div id="movimientos-list" style="display: flex; flex-direction: column; gap: 12px;">
+                    <!-- Los movimientos se cargarán aquí -->
+                </div>
+            </div>
+        </main>
+
+        <nav class="tabs">
+            <button id="tab-registrar" class="tab-btn active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Registrar</span>
+            </button>
+            <button id="tab-historial" class="tab-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <span>Historial</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal para configurar URL -->
+    <div id="config-modal" class="modal">
+        <div class="modal-content">
+            <h2>Configuración</h2>
+            <p>Pega la URL de tu Google Web App.</p>
+            <input type="text" id="script-url" placeholder="https://script.google.com/macros/s/.../exec">
+            <button id="btn-save-url" class="btn-primary">Guardar e Iniciar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

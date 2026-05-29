@@ -1,0 +1,292 @@
+:root {
+    --bg-color: #f2f2f7;
+    --card-bg: #ffffff;
+    --primary: #000000;
+    --primary-hover: #333333;
+    --text-main: #000000;
+    --text-muted: #8e8e93;
+    --border: #c6c6c8;
+    --danger: #ff3b30;
+    --success: #34c759;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: block;
+    min-height: 100vh;
+}
+
+.app-container {
+    background: var(--bg-color);
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+header {
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+header > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 44px;
+    padding: 0 16px;
+}
+
+header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.4px;
+}
+
+main {
+    padding: 16px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: 8px;
+}
+
+input {
+    width: 100%;
+    background: var(--card-bg);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text-main);
+    font-size: 17px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary:disabled {
+    background: #e5e5ea;
+    color: #aeaeb2;
+}
+
+.btn-secondary {
+    width: 100%;
+    background: var(--card-bg);
+    color: var(--primary);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.loader {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.success-message {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.icon-check {
+    width: 64px;
+    height: 64px;
+    background: var(--success);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 50;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* === NUEVO DISEÑO PARA BOTONES DE INGRESO / SALIDA === */
+.selector-botones {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.btn-tipo {
+    flex: 1;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.btn-tipo.ingreso.active {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 4px 15px rgba(52, 199, 89, 0.3);
+}
+
+.btn-tipo.salida.active {
+    background: var(--danger);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+}
+
+.btn-tipo:not(.active):hover {
+    border-color: var(--border);
+    transform: translateY(-1px);
+}

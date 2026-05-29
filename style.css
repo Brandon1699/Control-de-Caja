@@ -290,3 +290,42 @@ input:focus {
     border-color: var(--border);
     transform: translateY(-1px);
 }
+/* === NUEVO: DASHBOARD DE RESUMEN === */
+.resumen-dashboard {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.resumen-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.resumen-dashboard .resumen-card {
+    margin-bottom: 0; 
+}
+
+.resumen-titulo {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.resumen-monto {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    transition: color 0.3s ease;
+}
+
+.resumen-monto.positivo { color: var(--success); }
+.resumen-monto.negativo { color: var(--danger); }

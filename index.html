@@ -21,11 +21,16 @@
         <main>
             <div id="loader" class="loader" style="display: none;">
                 <div class="spinner"></div>
-                <p>Cargando...</p>
+                <p>Procesando...</p>
             </div>
 
-            <!-- VISTA REGISTRAR -->
             <div id="view-registrar" class="view-section">
+                
+                <div class="resumen-card" style="margin-bottom: 24px;">
+                    <div class="resumen-titulo">Balance de Hoy</div>
+                    <div class="resumen-monto" id="resumen-hoy-registro">S/ 0.00</div>
+                </div>
+
                 <form id="movimiento-form">
                     <div class="form-group">
                         <label>Tipo de Movimiento</label>
@@ -62,17 +67,27 @@
                 </div>
             </div>
 
-            <!-- VISTA HISTORIAL -->
             <div id="view-historial" class="view-section" style="display: none;">
+                
+                <div class="resumen-dashboard">
+                    <div class="resumen-card">
+                        <div class="resumen-titulo">Hoy</div>
+                        <div class="resumen-monto" id="resumen-hoy-historial">S/ 0.00</div>
+                    </div>
+                    <div class="resumen-card">
+                        <div class="resumen-titulo">Mes Actual</div>
+                        <div class="resumen-monto" id="resumen-mes-historial">S/ 0.00</div>
+                    </div>
+                </div>
+
                 <div class="products-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                    <h2 style="margin: 0; font-size: 20px;">Últimos Movimientos</h2>
+                    <h2 style="margin: 0; font-size: 20px;">Movimientos</h2>
                     <button id="btn-refresh" class="btn-secondary" style="width: auto; padding: 6px 12px; font-size: 13px; margin-top: 0; display: flex; align-items: center; gap: 4px;">
                         Actualizar
                     </button>
                 </div>
                 <div id="movimientos-list" style="display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Los movimientos se cargarán aquí -->
-                </div>
+                    </div>
             </div>
         </main>
 
